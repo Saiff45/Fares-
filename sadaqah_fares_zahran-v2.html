@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="صدقة جارية">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#145a4e">
+  <title>صدقة جارية | فارس عبدالمجيد زهران</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #145a4e;
+      --primary-light: #1e7a6a;
+      --accent: #c8a258;
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #22302d;
+      --muted: #60726e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #0e3f36);
+      color: #fff;
+      text-align: center;
+      padding: calc(34px + env(safe-area-inset-top)) 20px 30px;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header p.badge {
+      display: inline-block;
+      background: rgba(200, 162, 88, 0.2);
+      border: 1px solid var(--accent);
+      color: #f3dfb0;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    header p.sub {
+      color: #d6e6e2;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: -18px auto 0;
+      padding: 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e6edea;
+    }
+
+    .tasbeeh-box {
+      text-align: center;
+    }
+
+    .select-wrap {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .zekr-select {
+      width: 100%;
+      padding: 12px 14px 12px 36px;
+      font-family: inherit;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #cfe0db;
+      color: var(--primary);
+      font-weight: 700;
+      background-color: #f9fbfa;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .select-wrap::after {
+      content: "▾";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .counter-circle {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, var(--primary-light), var(--primary));
+      color: #fff;
+      border: 6px solid #e9dfc7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      box-shadow: 0 8px 20px rgba(20, 90, 78, 0.25);
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .counter-circle:active,
+    .counter-circle.tapped {
+      transform: scale(0.94);
+      box-shadow: 0 4px 12px rgba(20, 90, 78, 0.35);
+    }
+
+    .counter-num {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .counter-label {
+      font-size: 0.9rem;
+      color: #e4efe9;
+      margin-top: 6px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #edf2f0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      background: #f4ecec;
+      color: #8f3a3a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .reset-btn:active {
+      opacity: 0.75;
+    }
+
+    .dua-text {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--primary);
+      text-align: center;
+      line-height: 2;
+    }
+
+    .azkar-item {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed #d7e3df;
+    }
+
+    .azkar-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .azkar-count {
+      display: inline-block;
+      margin-top: 6px;
+      background: #edf5f3;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 24px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body ontouchstart="">
+
+  <header>
+    <p class="badge">صدقة جارية</p>
+    <h1>فارس عبدالمجيد زهران</h1>
+    <p class="sub">رحمه الله وأسكنه فسيح جناته • لا تنسوه من صالح دعائكم</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" onclick="openTab('tasbeeh', this)">المسبحة</button>
+      <button type="button" class="tab-btn" onclick="openTab('dua', this)">أدعية له</button>
+      <button type="button" class="tab-btn" onclick="openTab('azkar', this)">أذكار مختارة</button>
+    </div>
+
+    <div id="tasbeeh" class="section active">
+      <div class="card tasbeeh-box">
+        <div class="select-wrap">
+          <select id="zekrSelect" class="zekr-select" onchange="changeZekr()" aria-label="اختر الذكر">
+            <option value="سبحان الله">سبحان الله</option>
+            <option value="الحمد لله">الحمد لله</option>
+            <option value="الله أكبر">الله أكبر</option>
+            <option value="لا إله إلا الله">لا إله إلا الله</option>
+            <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+            <option value="اللهم صل وسلم على نبينا محمد">اللهم صل وسلم على نبينا محمد</option>
+            <option value="سبحان الله وبحمده سبحان الله العظيم">سبحان الله وبحمده سبحان الله العظيم</option>
+          </select>
+        </div>
+
+        <button type="button" id="counterBtn" class="counter-circle" onclick="incrementCount()">
+          <span class="counter-num" id="countDisplay">0</span>
+          <span class="counter-label">اضغط للتسبيح</span>
+        </button>
+
+        <div class="stats-row">
+          <span>إجمالي تسبيحاتك: <strong id="totalDisplay">0</strong></span>
+          <button type="button" class="reset-btn" onclick="resetCurrent()">تصفير العداد</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dua" class="section">
+      <div class="card">
+        <p class="dua-text">
+          اللهم اغفر لفارس عبدالمجيد زهران، وارحمه، وعافه، واعفُ عنه، وأكرم نُزُله، ووسّع مُدخَله، واغسله بالماء والثلج والبرد، ونقّهِ من الخطايا كما يُنقّى الثوب الأبيض من الدنس.
+        </p>
+      </div>
+      <div class="card">
+        <p class="dua-text">
+          اللهم اجعل قبر فارس عبدالمجيد زهران روضةً من رياض الجنة، ولا تجعله حفرةً من حفر النار، وافسح له في قبره مدّ بصره، وافرش قبره من فراش الجنة.
+        </p>
+      </div>
+      <div class="card">
+        <p class="dua-text">
+          اللهم آنس وحدته، وآنسه في وحشته، وآنسه في غربته، وأنزله منزلاً مباركاً وأنت خير المنزلين.
+        </p>
+      </div>
+      <div class="card">
+        <p class="dua-text">
+          اللهم اجزه عن الإحسان إحساناً، وعن الإساءة عفواً وغفراناً، وارزق أهله وأحبابه الصبر والسلوان، واجمعنا به في الفردوس الأعلى من الجنة.
+        </p>
+      </div>
+    </div>
+
+    <div id="azkar" class="section">
+      <div class="card">
+        <div class="azkar-item">
+          <p><strong>سيد الاستغفار:</strong> اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.</p>
+          <span class="azkar-count">مرة واحدة</span>
+        </div>
+        <div class="azkar-item">
+          <p>بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.</p>
+          <span class="azkar-count">3 مرات</span>
+        </div>
+        <div class="azkar-item">
+          <p>رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.</p>
+          <span class="azkar-count">3 مرات</span>
+        </div>
+        <div class="azkar-item">
+          <p>يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.</p>
+          <span class="azkar-count">مرة واحدة</span>
+        </div>
+        <div class="azkar-item">
+          <p>سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.</p>
+          <span class="azkar-count">3 مرات</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    نسألكم الدعاء بالرحمة والمغفرة لفارس عبدالمجيد زهران
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'fares_zahran_tasbeeh_v2';
+    let data = { total: 0, counts: {} };
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('fares_zahran_tasbeeh_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            data.total = Number(parsed.total) || 0;
+            data.counts = parsed.counts && typeof parsed.counts === 'object' ? parsed.counts : {};
+          }
+        }
+      } catch (e) {
+        // Fallback to in-memory storage if Safari Private Mode or restricted context blocks localStorage
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        // Ignore storage errors so counter keeps working smoothly
+      }
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.section').forEach(function(s) {
+        s.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function getCurrentZekr() {
+      return document.getElementById('zekrSelect').value;
+    }
+
+    function updateUI() {
+      const zekr = getCurrentZekr();
+      document.getElementById('countDisplay').textContent = data.counts[zekr] || 0;
+      document.getElementById('totalDisplay').textContent = data.total || 0;
+    }
+
+    function changeZekr() {
+      updateUI();
+    }
+
+    function incrementCount() {
+      const zekr = getCurrentZekr();
+      data.counts[zekr] = (data.counts[zekr] || 0) + 1;
+      data.total = (data.total || 0) + 1;
+      saveData();
+      updateUI();
+
+      const btn = document.getElementById('counterBtn');
+      btn.classList.add('tapped');
+      setTimeout(function() {
+        btn.classList.remove('tapped');
+      }, 90);
+
+      try {
+        if (navigator.vibrate) navigator.vibrate(20);
+      } catch (e) {}
+    }
+
+    function resetCurrent() {
+      const zekr = getCurrentZekr();
+      data.counts[zekr] = 0;
+      saveData();
+      updateUI();
+    }
+
+    loadData();
+    updateUI();
+  </script>
+</body>
+</html>
